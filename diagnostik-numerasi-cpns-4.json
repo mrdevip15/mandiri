@@ -1,0 +1,522 @@
+[
+  {
+    "tingkat": 1,
+    "kategori": "Pembagian dan kepekaan bilangan",
+    "soal": "Hitung 120 ÷ 4.",
+    "opsi": [
+      "30",
+      "34",
+      "28",
+      "32"
+    ],
+    "kunci": 0,
+    "pembahasan": "120 ÷ 4 = 30, karena 4 × 30 = 120."
+  },
+  {
+    "tingkat": 1,
+    "kategori": "Pembagian dan kepekaan bilangan",
+    "soal": "Hitung 175 ÷ 25.",
+    "opsi": [
+      "9",
+      "8",
+      "6",
+      "7"
+    ],
+    "kunci": 3,
+    "pembahasan": "25 × 7 = 175, jadi hasilnya 7."
+  },
+  {
+    "tingkat": 1,
+    "kategori": "Pembagian dan kepekaan bilangan",
+    "soal": "Hitung 1600 ÷ 8.",
+    "opsi": [
+      "225",
+      "200",
+      "175",
+      "250"
+    ],
+    "kunci": 1,
+    "pembahasan": "8 × 200 = 1600, jadi hasilnya 200."
+  },
+  {
+    "tingkat": 1,
+    "kategori": "Pembagian dan kepekaan bilangan",
+    "soal": "Tanpa pembagian panjang, bandingkan 981 ÷ 9 dengan 100.",
+    "opsi": [
+      "Tidak dapat ditentukan",
+      "Lebih kecil dari 100",
+      "Lebih besar dari 100",
+      "Sama dengan 100"
+    ],
+    "kunci": 2,
+    "pembahasan": "9 × 100 = 900. Karena 981 > 900, hasil 981 ÷ 9 lebih besar dari 100."
+  },
+  {
+    "tingkat": 2,
+    "kategori": "Operasi hitung",
+    "soal": "Hitung 72 + 82 − 49.",
+    "opsi": [
+      "95",
+      "125",
+      "115",
+      "105"
+    ],
+    "kunci": 3,
+    "pembahasan": "72 + 82 = 154; lalu 154 − 49 = 105."
+  },
+  {
+    "tingkat": 2,
+    "kategori": "Operasi hitung",
+    "soal": "Hitung 20 × 25.",
+    "opsi": [
+      "500",
+      "475",
+      "525",
+      "550"
+    ],
+    "kunci": 0,
+    "pembahasan": "20 × 25 = 500."
+  },
+  {
+    "tingkat": 2,
+    "kategori": "Operasi hitung",
+    "soal": "Hitung 180 − 9 × 9.",
+    "opsi": [
+      "117",
+      "90",
+      "99",
+      "108"
+    ],
+    "kunci": 2,
+    "pembahasan": "Kerjakan perkalian dahulu: 9 × 9 = 81. Hasilnya 180 − 81 = 99."
+  },
+  {
+    "tingkat": 2,
+    "kategori": "Operasi hitung",
+    "soal": "Hitung 252 ÷ 6 × 4.",
+    "opsi": [
+      "180",
+      "192",
+      "168",
+      "156"
+    ],
+    "kunci": 2,
+    "pembahasan": "Pembagian dan perkalian dikerjakan dari kiri ke kanan: 252 ÷ 6 = 42, lalu × 4 = 168."
+  },
+  {
+    "tingkat": 3,
+    "kategori": "Pecahan dan desimal",
+    "soal": "Berapa ⅔ dari 150?",
+    "opsi": [
+      "90",
+      "120",
+      "100",
+      "110"
+    ],
+    "kunci": 2,
+    "pembahasan": "150 ÷ 3 = 50; dikali 2 menjadi 100."
+  },
+  {
+    "tingkat": 3,
+    "kategori": "Pecahan dan desimal",
+    "soal": "Hitung ⅖ + ⅒.",
+    "opsi": [
+      "1/2",
+      "3/10",
+      "3/15",
+      "2/10"
+    ],
+    "kunci": 0,
+    "pembahasan": "⅖ = 4/10, maka 4/10 + 1/10 = 5/10 = 1/2."
+  },
+  {
+    "tingkat": 3,
+    "kategori": "Pecahan dan desimal",
+    "soal": "Hitung 2,4 ÷ 0,6.",
+    "opsi": [
+      "0,4",
+      "4",
+      "5",
+      "40"
+    ],
+    "kunci": 1,
+    "pembahasan": "0,6 × 4 = 2,4, sehingga hasil pembagiannya 4."
+  },
+  {
+    "tingkat": 3,
+    "kategori": "Pecahan dan desimal",
+    "soal": "Manakah yang lebih besar: 0,6 atau ⅗?",
+    "opsi": [
+      "Sama besar",
+      "Tidak dapat dibandingkan",
+      "0,6",
+      "⅗"
+    ],
+    "kunci": 0,
+    "pembahasan": "⅗ = 0,6. Karena itu jawabannya sama besar."
+  },
+  {
+    "tingkat": 4,
+    "kategori": "Persentase",
+    "soal": "Berapa 15% dari 300?",
+    "opsi": [
+      "50",
+      "55",
+      "45",
+      "40"
+    ],
+    "kunci": 2,
+    "pembahasan": "15% × 300 = 45."
+  },
+  {
+    "tingkat": 4,
+    "kategori": "Persentase",
+    "soal": "Harga barang Rp300.000 mendapat diskon 15%. Berapa harga setelah diskon?",
+    "opsi": [
+      "Rp45.000",
+      "Rp255.000",
+      "Rp300.000",
+      "Rp345.000"
+    ],
+    "kunci": 1,
+    "pembahasan": "Diskon = Rp45.000. Harga akhir = Rp300.000 − Rp45.000 = Rp255.000."
+  },
+  {
+    "tingkat": 4,
+    "kategori": "Persentase",
+    "soal": "Suatu nilai naik dari 50 menjadi 65. Berapa persen kenaikannya dibanding nilai awal?",
+    "opsi": [
+      "35%",
+      "130%",
+      "30%",
+      "25%"
+    ],
+    "kunci": 2,
+    "pembahasan": "Kenaikan = 15. Persentase kenaikan = 15 ÷ 50 × 100% = 30%."
+  },
+  {
+    "tingkat": 4,
+    "kategori": "Persentase",
+    "soal": "Jika 20% dari suatu bilangan adalah 70, berapa bilangan tersebut?",
+    "opsi": [
+      "70",
+      "420",
+      "350",
+      "280"
+    ],
+    "kunci": 2,
+    "pembahasan": "Bilangan = 70 ÷ (20/100) = 350."
+  },
+  {
+    "tingkat": 5,
+    "kategori": "Rasio dan perbandingan",
+    "soal": "Perbandingan banyak barang A dan B adalah 5 : 7. Jika jumlahnya 96, berapa barang A?",
+    "opsi": [
+      "8",
+      "96",
+      "40",
+      "56"
+    ],
+    "kunci": 2,
+    "pembahasan": "Jumlah bagian = 12; satu bagian = 96 ÷ 12 = 8. Jadi A = 5 × 8 = 40."
+  },
+  {
+    "tingkat": 5,
+    "kategori": "Rasio dan perbandingan",
+    "soal": "5 mesin menghasilkan 200 komponen dalam 4 jam. Dengan laju sama, berapa komponen dihasilkan 3 mesin dalam 6 jam?",
+    "opsi": [
+      "220",
+      "160",
+      "180",
+      "200"
+    ],
+    "kunci": 2,
+    "pembahasan": "Laju tiap mesin per jam = 200 ÷ (5 × 4) = 10. Hasil = 3 × 6 × 10 = 180."
+  },
+  {
+    "tingkat": 5,
+    "kategori": "Rasio dan perbandingan",
+    "soal": "Skala peta 1 : 50.000. Jarak pada peta 8 cm. Berapa jarak sebenarnya dalam kilometer?",
+    "opsi": [
+      "0,4 km",
+      "40 km",
+      "5 km",
+      "4 km"
+    ],
+    "kunci": 3,
+    "pembahasan": "8 × 50.000 cm = 400.000 cm = 4 km."
+  },
+  {
+    "tingkat": 5,
+    "kategori": "Rasio dan perbandingan",
+    "soal": "Jika A : B = 5 : 6 dan B : C = 3 : 4, tentukan A : C dalam bentuk paling sederhana.",
+    "opsi": [
+      "5 : 6",
+      "3 : 4",
+      "15 : 8",
+      "5 : 8"
+    ],
+    "kunci": 3,
+    "pembahasan": "Samakan nilai B menjadi 6: B : C = 6 : 8. Jadi A : C = 5 : 8. Jadi A : C = 5 : 8."
+  },
+  {
+    "tingkat": 6,
+    "kategori": "Kecepatan, waktu, dan pekerjaan",
+    "soal": "Kendaraan menempuh 315 km dalam 5 jam. Berapa kecepatan rata-ratanya?",
+    "opsi": [
+      "83 km/jam",
+      "53 km/jam",
+      "73 km/jam",
+      "63 km/jam"
+    ],
+    "kunci": 3,
+    "pembahasan": "Kecepatan = 315 ÷ 5 = 63 km/jam."
+  },
+  {
+    "tingkat": 6,
+    "kategori": "Kecepatan, waktu, dan pekerjaan",
+    "soal": "Kendaraan melaju 48 km/jam selama 2 jam 15 menit. Berapa jarak yang ditempuh?",
+    "opsi": [
+      "108 km",
+      "88 km",
+      "128 km",
+      "48 km"
+    ],
+    "kunci": 0,
+    "pembahasan": "Waktu = 2,25 jam. Jarak = 48 × 2,25 = 108 km."
+  },
+  {
+    "tingkat": 6,
+    "kategori": "Kecepatan, waktu, dan pekerjaan",
+    "soal": "Satu pekerja menyelesaikan pekerjaan dalam 20 hari. Jika semua pekerja setara, berapa hari diperlukan 4 pekerja?",
+    "opsi": [
+      "4 hari",
+      "6 hari",
+      "5 hari",
+      "80 hari"
+    ],
+    "kunci": 2,
+    "pembahasan": "Waktu berbanding terbalik dengan jumlah pekerja: 20 ÷ 4 = 5 hari."
+  },
+  {
+    "tingkat": 6,
+    "kategori": "Kecepatan, waktu, dan pekerjaan",
+    "soal": "Pekerja A menyelesaikan pekerjaan dalam 4 hari dan B dalam 12 hari. Berapa hari jika bekerja bersama dengan laju tetap?",
+    "opsi": [
+      "3 hari",
+      "4 hari",
+      "2 hari",
+      "12 hari"
+    ],
+    "kunci": 0,
+    "pembahasan": "Laju gabungan = 1/4 + 1/12 pekerjaan per hari. Waktu satu pekerjaan = 3 hari."
+  },
+  {
+    "tingkat": 7,
+    "kategori": "Aljabar sederhana",
+    "soal": "Tentukan x jika 6x + 9 = 51.",
+    "opsi": [
+      "7",
+      "51",
+      "9",
+      "5"
+    ],
+    "kunci": 0,
+    "pembahasan": "6x = 51 − 9 = 42; jadi x = 7."
+  },
+  {
+    "tingkat": 7,
+    "kategori": "Aljabar sederhana",
+    "soal": "Tentukan x jika 4(x − 3) = 5x − 18.",
+    "opsi": [
+      "8",
+      "6",
+      "4",
+      "18"
+    ],
+    "kunci": 1,
+    "pembahasan": "4x − 12 = 5x − 18; setelah disusun, x = 6."
+  },
+  {
+    "tingkat": 7,
+    "kategori": "Aljabar sederhana",
+    "soal": "Diketahui x + y = 45 dan x = 4y. Tentukan x dan y.",
+    "opsi": [
+      "x = 22, y = 22",
+      "x = 36, y = 9",
+      "x = 9, y = 36",
+      "x = 45, y = 9"
+    ],
+    "kunci": 1,
+    "pembahasan": "(4 + 1)y = 45, sehingga y = 9 dan x = 36."
+  },
+  {
+    "tingkat": 7,
+    "kategori": "Aljabar sederhana",
+    "soal": "4 buku dan 3 pulpen berharga Rp40.000. Jika satu buku Rp7.000, berapa harga satu pulpen?",
+    "opsi": [
+      "Rp4.000",
+      "Rp3.000",
+      "Rp7.000",
+      "Rp5.000"
+    ],
+    "kunci": 0,
+    "pembahasan": "Harga pulpen seluruhnya = Rp40.000 − Rp28.000 = Rp12.000. Satu pulpen = Rp4.000."
+  },
+  {
+    "tingkat": 8,
+    "kategori": "Data dan soal cerita bertahap",
+    "soal": "Nilai tiga peserta adalah 72, 78, dan 84. Jika rata-rata empat peserta 81, berapa nilai peserta keempat?",
+    "opsi": [
+      "90",
+      "95",
+      "85",
+      "81"
+    ],
+    "kunci": 0,
+    "pembahasan": "Jumlah empat nilai = 4 × 81 = 324. Kurangi jumlah tiga nilai 234; hasilnya 90."
+  },
+  {
+    "tingkat": 8,
+    "kategori": "Data dan soal cerita bertahap",
+    "soal": "Tentukan median dari data 16, 4, 10, 13, 8.",
+    "opsi": [
+      "8",
+      "13",
+      "10",
+      "12"
+    ],
+    "kunci": 2,
+    "pembahasan": "Setelah diurutkan: 4, 8, 10, 13, 16. Nilai tengah adalah 10."
+  },
+  {
+    "tingkat": 8,
+    "kategori": "Data dan soal cerita bertahap",
+    "soal": "Toko memiliki 250 buku. Pagi 20% dari seluruh buku terjual. Siang 25% dari sisa buku terjual. Berapa buku masih ada?",
+    "opsi": [
+      "150",
+      "175",
+      "200",
+      "125"
+    ],
+    "kunci": 0,
+    "pembahasan": "Setelah pagi tersisa 200. Siang terjual 25% × 200 = 50; sisa 150 buku."
+  },
+  {
+    "tingkat": 8,
+    "kategori": "Data dan soal cerita bertahap",
+    "soal": "Pelari menempuh 24 km pertama dengan 12 km/jam dan 24 km berikutnya dengan 24 km/jam. Berapa kecepatan rata-rata seluruh perjalanan?",
+    "opsi": [
+      "16 km/jam",
+      "12 km/jam",
+      "18 km/jam",
+      "24 km/jam"
+    ],
+    "kunci": 0,
+    "pembahasan": "Waktu = 24/12 + 24/24 = 2 + 1 = 3 jam. Jarak = 48 km, sehingga rata-rata = 16 km/jam."
+  },
+  {
+    "tingkat": 9,
+    "kategori": "Deret angka",
+    "soal": "Tentukan angka berikutnya: 3, 12, 48, 192, ...",
+    "opsi": [
+      "3072",
+      "196",
+      "768",
+      "772"
+    ],
+    "kunci": 2,
+    "pembahasan": "Setiap suku dikali 4; jadi 192 × 4 = 768."
+  },
+  {
+    "tingkat": 9,
+    "kategori": "Deret angka",
+    "soal": "Tentukan angka berikutnya: 4, 9, 16, 25, 36, ...",
+    "opsi": [
+      "49",
+      "51",
+      "47",
+      "60"
+    ],
+    "kunci": 0,
+    "pembahasan": "Selisihnya 5, 7, 9, 11, 13. Jadi 36 + 13 = 49."
+  },
+  {
+    "tingkat": 9,
+    "kategori": "Deret angka",
+    "soal": "Tentukan angka berikutnya: 625, 125, 25, 5, ...",
+    "opsi": [
+      "1",
+      "0",
+      "5",
+      "6"
+    ],
+    "kunci": 0,
+    "pembahasan": "Setiap suku dibagi 5; jadi 5 ÷ 5 = 1."
+  },
+  {
+    "tingkat": 9,
+    "kategori": "Deret angka",
+    "soal": "Tentukan angka berikutnya: 5, 20, 23, 92, 95, 380, ...",
+    "opsi": [
+      "377",
+      "383",
+      "1520",
+      "392"
+    ],
+    "kunci": 1,
+    "pembahasan": "Pola bergantian × 4, lalu + 3. Sesudah 380, hasil berikutnya 380 + 3 = 383."
+  },
+  {
+    "tingkat": 10,
+    "kategori": "Perbandingan kuantitatif",
+    "soal": "Bandingkan A = 30% dari 200 dan B = 3/10 dari 200.",
+    "opsi": [
+      "A lebih besar",
+      "B lebih besar",
+      "Tidak dapat ditentukan",
+      "Sama besar"
+    ],
+    "kunci": 3,
+    "pembahasan": "A = 60 dan B = 60; jadi sama besar."
+  },
+  {
+    "tingkat": 10,
+    "kategori": "Perbandingan kuantitatif",
+    "soal": "Bandingkan A = (3/5) ÷ (1/10) dan B = √25.",
+    "opsi": [
+      "Tidak dapat ditentukan",
+      "B lebih besar",
+      "A lebih besar",
+      "Sama besar"
+    ],
+    "kunci": 2,
+    "pembahasan": "A = (3/5) × 10 = 6 dan B = 5; jadi a lebih besar."
+  },
+  {
+    "tingkat": 10,
+    "kategori": "Perbandingan kuantitatif",
+    "soal": "Diketahui x < 0. Bandingkan A = x² dan B = x.",
+    "opsi": [
+      "A lebih besar",
+      "B lebih besar",
+      "Sama besar",
+      "Tidak dapat ditentukan"
+    ],
+    "kunci": 0,
+    "pembahasan": "Kuadrat bilangan negatif positif, sehingga x² > x."
+  },
+  {
+    "tingkat": 10,
+    "kategori": "Perbandingan kuantitatif",
+    "soal": "Diketahui x > 0, y > 0, dan x + y = 16. Bandingkan A = xy dan B = 64.",
+    "opsi": [
+      "Sama besar",
+      "Tidak dapat ditentukan",
+      "B lebih besar",
+      "A lebih besar"
+    ],
+    "kunci": 1,
+    "pembahasan": "Jika x = y = 8, A = 64 dan sama dengan B. Jika x = 1 dan y = 15, A = 15 dan B lebih besar. Hubungan tidak tetap."
+  }
+]

@@ -362,7 +362,7 @@
     <main id="s-dashboard" class="screen hidden flex flex-col items-center justify-center max-w-4xl mx-auto space-y-8">
         <div class="text-center space-y-2 animate-reveal">
             <h2 class="text-3xl md:text-5xl font-display font-semibold text-zinc-950 tracking-tighter uppercase">Pilih Level</h2>
-            <p class="text-zinc-500 font-medium text-xs md:text-base">Selesaikan level sebelumnya untuk membuka level berikutnya.</p>
+            <p class="text-zinc-500 font-medium text-xs md:text-base">Level 1–5 dibuka berurutan. Diagnostik numerasi dapat dikerjakan langsung.</p>
         </div>
         
         <div id="level-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full animate-reveal [animation-delay:100ms]">
@@ -394,8 +394,8 @@
                 <div class="bento-card !p-5 flex gap-4 items-start">
                     <i class="ph ph-lock-key text-white text-xl md:text-2xl mt-1"></i>
                     <div>
-                        <h3 class="font-display font-medium text-white text-sm">Keamanan</h3>
-                        <p class="text-[10px] text-brand-100">Sistem memantau perpindahan tab/window.</p>
+                        <h3 id="instr-security-title" class="font-display font-medium text-white text-sm">Keamanan</h3>
+                        <p id="instr-security-text" class="text-[10px] text-brand-100">Sistem memantau perpindahan tab/window.</p>
                     </div>
                 </div>
             </div>
@@ -403,7 +403,7 @@
             <div class="bg-black text-white rounded-2xl p-6 flex gap-4 items-center">
                 <i class="ph ph-warning-circle text-2xl shrink-0 text-brand-600"></i>
                 <p class="text-xs font-medium leading-relaxed">
-                    <strong>Warning:</strong> 3 pelanggaran akan menutup sesi otomatis.
+                    <span id="instr-warning"><strong>Warning:</strong> 3 pelanggaran akan menutup sesi otomatis.</span>
                 </p>
             </div>
 
@@ -473,7 +473,7 @@
                     <div class="absolute inset-0 bg-brand-600/10 blur-3xl rounded-full"></div>
                     <div class="relative w-32 h-32 md:w-44 md:h-44 rounded-full border-2 border-zinc-200 flex flex-col items-center justify-center bg-black shadow-2xl mx-auto">
                         <span id="r-score" class="text-4xl md:text-7xl font-display font-semibold text-white">0</span>
-                        <span class="text-[8px] md:text-[10px] font-medium text-zinc-500 uppercase tracking-widest -mt-1 font-display">Final Score</span>
+                        <span id="r-score-label" class="text-[8px] md:text-[10px] font-medium text-zinc-500 uppercase tracking-widest -mt-1 font-display">Final Score</span>
                     </div>
                 </div>
                 <div class="space-y-1">
@@ -497,11 +497,11 @@
                         <span class="text-[8px] font-medium text-brand-100 uppercase tracking-widest font-display">Waktu</span>
                         <p id="r-time" class="text-xl md:text-3xl font-mono font-semibold text-white">00:00</p>
                     </div>
-                    <div class="text-center md:text-left">
-                        <span class="text-[8px] font-medium text-brand-100 uppercase tracking-widest font-display">Pelanggaran</span>
+                    <div id="r-viol-metric" class="text-center md:text-left">
+                        <span id="r-viol-label" class="text-[8px] font-medium text-brand-100 uppercase tracking-widest font-display">Pelanggaran</span>
                         <p id="r-violations" class="text-xl md:text-3xl font-mono font-semibold text-white">0</p>
                     </div>
-                    <div class="flex items-center justify-center md:justify-start">
+                    <div id="r-integrity-metric" class="flex items-center justify-center md:justify-start">
                         <p id="r-integrity" class="text-[8px] font-semibold text-white bg-black/30 px-3 py-1 rounded-full uppercase font-display tracking-tighter">Verified</p>
                     </div>
                 </div>
@@ -515,9 +515,27 @@
                 </div>
             </div>
 
+            <div id="r-projection" class="hidden bento-card space-y-3">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-medium text-brand-100 uppercase tracking-widest font-display">Proyeksi kasar nilai TIU</span>
+                        <p id="r-projection-score" class="text-3xl md:text-5xl font-mono font-semibold text-white">0/175</p>
+                    </div>
+                    <span id="r-attempt-count" class="text-xs font-medium text-white"></span>
+                </div>
+                <p id="r-projection-message" class="text-sm font-medium text-white"></p>
+                <p class="text-xs font-medium text-white">Ambang TIU umum SKD CPNS 2024: 80/175.</p>
+                <p class="text-xs leading-relaxed text-brand-100">Simulasi ini mengandaikan akurasi numerasi Anda sama pada 35 soal TIU, termasuk verbal dan figural. Ini bukan prediksi resmi kelulusan CPNS. Acuan skor: SKD CPNS 2024, 5 poin per jawaban benar, maksimal 175.</p>
+                <a href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-321-tahun-2024-tentang-1851" target="_blank" rel="noopener noreferrer" class="inline-block text-xs underline text-white">Lihat acuan resmi</a>
+                <details class="text-xs text-white">
+                    <summary class="font-medium">Lihat contoh proyeksi 10%–100%</summary>
+                    <div id="r-projection-scale" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3"></div>
+                </details>
+            </div>
+
             <div class="space-y-6">
                 <div class="flex items-center gap-4">
-                    <h3 class="text-lg font-display font-semibold text-zinc-950 uppercase tracking-tight">Kategori</h3>
+                    <h3 id="r-category-title" class="text-lg font-display font-semibold text-zinc-950 uppercase tracking-tight">Kategori</h3>
                     <div class="flex-1 h-px bg-zinc-200"></div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -538,6 +556,7 @@
                         <span id="r-spasial" class="text-2xl font-mono font-semibold text-white">0/4</span>
                     </div>
                 </div>
+                <p id="r-diagnostic-note" class="hidden text-sm text-zinc-600 leading-relaxed"></p>
             </div>
 
             <div id="r-detail" class="space-y-2 pb-12">
@@ -591,7 +610,7 @@
             </div>
             <div class="space-y-2">
                 <h3 class="text-xl font-display font-semibold text-white uppercase">Reset Sesi?</h3>
-                <p class="text-xs text-brand-100 leading-relaxed font-medium">Ini akan menghapus seluruh progress dan identitas Anda.</p>
+                <p class="text-xs text-brand-100 leading-relaxed font-medium">Ini akan menghapus sesi dan identitas yang sedang dipakai. Riwayat 5 percobaan diagnostik tetap tersimpan pada perangkat ini.</p>
             </div>
             <div class="flex gap-2">
                 <button onclick="closeResetModal()" class="flex-1 py-3 bg-zinc-800 text-white rounded-xl font-semibold text-xs uppercase tracking-widest active:scale-95">Batal</button>
@@ -615,13 +634,16 @@
         let ALL_SETS = [];    // 5 arrays of questions
         let AKMIL_SET = null; // Special set from akmil.json
         let ANDI_SET = null;  // Special set from latihan-andi-1.json
+        let NUMERASI_PACKS = []; // Five diagnostic sets, each with 40 questions
         let QUESTIONS = [];   // The active set
 
         function normalizeQuestion(q) {
             if (q.opsi) {
                 return {
-                    cat: q.mapel || 'akmil',
-                    label: (q.mapel || 'akmil').toUpperCase(),
+                    cat: q.tingkat ? 'numerasi' : (q.mapel || 'akmil'),
+                    label: q.tingkat ? `TINGKAT ${q.tingkat} • ${q.kategori}` : (q.mapel || 'akmil').toUpperCase(),
+                    level: q.tingkat || null,
+                    topic: q.kategori || null,
                     soal: q.soal,
                     opts: q.opsi.map((opt, i) => `${['A','B','C','D','E'][i]}. ${opt}`),
                     ans: q.kunci,
@@ -681,6 +703,20 @@
                     }
                 } catch (e) { console.warn("Andi set not found"); }
 
+                try {
+                    const numerasiFiles = Array.from({ length: 5 }, (_, i) =>
+                        `diagnostik-numerasi-cpns${i === 0 ? '' : '-' + (i + 1)}.json`
+                    );
+                    const numerasiResponses = await Promise.all(numerasiFiles.map(file => fetch(file)));
+                    if (!numerasiResponses.every(response => response.ok)) throw new Error('Incomplete diagnostic question bank');
+                    const numerasiRaw = await Promise.all(numerasiResponses.map(response => response.json()));
+                    NUMERASI_PACKS = numerasiRaw.map(set => set.map(normalizeQuestion));
+                    if (!NUMERASI_PACKS.every(set => set.length === 40)) throw new Error('Each diagnostic package needs 40 questions');
+                } catch (e) {
+                    NUMERASI_PACKS = [];
+                    console.warn("Diagnostic numeracy packages unavailable:", e);
+                }
+
                 // If we are already on the dashboard, update it to show the special packs
                 if (pesertaName && !quizActive) {
                     renderDashboard();
@@ -704,6 +740,7 @@
         // ===================== APP STATE =====================
         let currentLevel = 1, unlockedLevel = 1, levelScores = [0,0,0,0,0];
         let currentQ = 0, score = 0, violations = 0, quizActive = false, answered = false;
+        let currentDiagnosticPack = null;
         let timeLeft = 25 * 60, timer = null, quizStartTime = null;
         let selectedAnswers = [];
         let catScores = { verbal:[0,0], numerik:[0,0], logika:[0,0], spasial:[0,0] };
@@ -719,13 +756,52 @@
 
         // ===================== PERSISTENCE =====================
         const STORAGE_KEY = 'tpa_sim_game_v1';
+        const DIAGNOSTIC_HISTORY_KEY = 'tpa_numerasi_attempts_v1';
+
+        function getDiagnosticHistory() {
+            try {
+                const history = JSON.parse(localStorage.getItem(DIAGNOSTIC_HISTORY_KEY) || '{}');
+                return history && typeof history === 'object' && !Array.isArray(history) ? history : {};
+            } catch (e) { return {}; }
+        }
+
+        function getDiagnosticAttempts() {
+            const identity = pesertaEmail.trim().toLowerCase();
+            const attempts = getDiagnosticHistory()[identity];
+            return Array.isArray(attempts) ? attempts.filter(attempt => Number.isInteger(attempt.pack) && attempt.pack >= 1 && attempt.pack <= 5) : [];
+        }
+
+        function saveDiagnosticAttempts(attempts) {
+            const history = getDiagnosticHistory();
+            history[pesertaEmail.trim().toLowerCase()] = attempts;
+            localStorage.setItem(DIAGNOSTIC_HISTORY_KEY, JSON.stringify(history));
+        }
+
+        function nextDiagnosticPack() {
+            const attempts = getDiagnosticAttempts();
+            if (attempts.length >= 5) return null;
+            const used = new Set(attempts.map(attempt => attempt.pack));
+            return [1, 2, 3, 4, 5].find(pack => !used.has(pack)) || null;
+        }
+
+        function projectedTiuScore(accuracyPercent) {
+            // TIU SKD CPNS 2024: 35 questions, five points for each correct answer.
+            return 5 * Math.round((accuracyPercent / 100) * 35);
+        }
+
+        function diagnosticMotivation(projectedScore) {
+            if (projectedScore < 60) return 'Nilaimu masih kurang, coba lagi. Tinjau tingkat yang paling sulit lalu latih kembali dasarnya.';
+            if (projectedScore < 80) return 'Semangat! Sedikit lagi lolos ambang TIU dalam simulasi ini. Perkuat topik yang masih salah.';
+            if (projectedScore < 140) return 'Semangat! Proyeksi ini melewati ambang TIU acuan 2024. Lanjutkan latihan verbal dan figural juga.';
+            return 'Bagus sekali! Pertahankan ketelitian, lalu uji lagi dengan latihan TIU lengkap dan batas waktu.';
+        }
 
         function saveState() {
             const state = {
                 // User & Progress
                 pesertaName, pesertaEmail, unlockedLevel, levelScores,
                 // Active Quiz Session (if any)
-                quizActive, currentLevel, currentQ, score, violations, answered,
+                quizActive, currentLevel, currentDiagnosticPack, currentQ, score, violations, answered,
                 timeLeft, quizStartTime, selectedAnswers, catScores, lastViolationTime,
                 consecutiveWrongs
             };
@@ -745,10 +821,13 @@
 
             if (state.quizActive) {
                 currentLevel = state.currentLevel;
+                currentDiagnosticPack = state.currentDiagnosticPack || (currentLevel === 'numerasi' ? 1 : null);
                 if (currentLevel === 'akmil') {
                     QUESTIONS = AKMIL_SET;
                 } else if (currentLevel === 'andi') {
                     QUESTIONS = ANDI_SET;
+                } else if (currentLevel === 'numerasi') {
+                    QUESTIONS = NUMERASI_PACKS[currentDiagnosticPack - 1];
                 } else {
                     QUESTIONS = ALL_SETS[currentLevel - 1];
                 }
@@ -773,8 +852,9 @@
                 lastViolationTime = state.lastViolationTime || 0;
 
                 showScreen('s-quiz');
+                document.getElementById('timer-text').textContent = `${Math.floor(timeLeft / 60).toString().padStart(2, '0')}:${(timeLeft % 60).toString().padStart(2, '0')}`;
                 startTimer();
-                attachAntiCheat();
+                if (currentLevel !== 'numerasi') attachAntiCheat();
                 renderQuestion();
                 if (violations > 0) {
                     document.getElementById('viol-pill').classList.remove('hidden');
@@ -795,6 +875,7 @@
             selectedAnswers = [];
             catScores = { verbal:[0,0], numerik:[0,0], logika:[0,0], spasial:[0,0] };
             consecutiveWrongs = 0;
+            currentDiagnosticPack = null;
             saveState();
         }
 
@@ -857,6 +938,10 @@
             } else if (level === 'andi') {
                 QUESTIONS = ANDI_SET;
                 document.getElementById('instr-materi').textContent = '16 soal Fisika & Matematika Dasar (30 Menit).';
+            } else if (level === 'numerasi') {
+                currentDiagnosticPack = nextDiagnosticPack();
+                QUESTIONS = currentDiagnosticPack ? NUMERASI_PACKS[currentDiagnosticPack - 1] : null;
+                document.getElementById('instr-materi').textContent = `Paket ${currentDiagnosticPack} dari 5: 40 soal numerasi TIU dalam 10 tingkat. Tanpa kalkulator; boleh memakai kertas coretan.`;
             } else {
                 QUESTIONS = ALL_SETS[currentLevel - 1];
                 document.getElementById('instr-materi').textContent = '16 soal Verbal, Numerik, Logika, Spasial (25 Menit).';
@@ -868,6 +953,14 @@
                 showScreen('s-dashboard');
                 return;
             }
+            const diagnostic = level === 'numerasi';
+            document.getElementById('instr-security-title').textContent = diagnostic ? 'Asesmen awal' : 'Keamanan';
+            document.getElementById('instr-security-text').textContent = diagnostic
+                ? 'Tidak dibatasi waktu. Waktu tetap dicatat agar kemajuan dapat dibandingkan.'
+                : 'Sistem memantau perpindahan tab/window.';
+            document.getElementById('instr-warning').textContent = diagnostic
+                ? 'Jawaban dan pembahasan ditampilkan setelah seluruh soal selesai. Maksimal 5 percobaan per email pada perangkat ini; percobaan dihitung saat paket dimulai.'
+                : 'Warning: 3 pelanggaran akan menutup sesi otomatis.';
             showScreen('s-instructions');
             saveState();
         }
@@ -930,6 +1023,22 @@
                 card.onclick = () => checkLevelAccess('andi');
                 grid.appendChild(card);
             }
+
+            if (NUMERASI_PACKS.length === 5) {
+                const attempts = getDiagnosticAttempts();
+                const nextPack = nextDiagnosticPack();
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `bento-card relative overflow-hidden flex flex-col items-center justify-center gap-2 p-6 transition-all duration-300 border-2 border-sky-400 bg-zinc-900 text-center ${nextPack ? 'hover:scale-[1.02] active:scale-95' : 'opacity-60'}`;
+                card.innerHTML = `
+                    <span class="text-[9px] font-semibold uppercase tracking-widest text-sky-300">Asesmen awal</span>
+                    <span class="text-xl font-display font-medium text-white">DIAGNOSTIK NUMERASI CPNS</span>
+                    <span class="text-[8px] font-medium uppercase text-sky-200">${nextPack ? `Paket ${nextPack}/5 siap • ${attempts.length}/5 percobaan terpakai` : 'Batas 5 percobaan tercapai'}</span>
+                `;
+                card.disabled = !nextPack;
+                if (nextPack) card.onclick = () => goInstructions('numerasi');
+                grid.appendChild(card);
+            }
         }
 
         function goDashboard() {
@@ -944,19 +1053,39 @@
         function startQuiz() {
             const questions = Array.isArray(QUESTIONS) && QUESTIONS.length > 0
                 ? QUESTIONS
-                : (currentLevel === 'akmil' ? AKMIL_SET : (currentLevel === 'andi' ? ANDI_SET : ALL_SETS[currentLevel - 1]));
+                : (currentLevel === 'akmil' ? AKMIL_SET : (currentLevel === 'andi' ? ANDI_SET : (currentLevel === 'numerasi' ? NUMERASI_PACKS[currentDiagnosticPack - 1] : ALL_SETS[currentLevel - 1])));
 
             if (!Array.isArray(questions) || questions.length === 0) {
                 alert('Soal belum siap. Silakan tunggu beberapa saat atau muat ulang halaman.');
                 return;
             }
 
+            if (currentLevel === 'numerasi') {
+                const attempts = getDiagnosticAttempts();
+                if (!currentDiagnosticPack || attempts.length >= 5 || attempts.some(attempt => attempt.pack === currentDiagnosticPack)) {
+                    alert('Batas percobaan sudah tercapai atau paket ini pernah dikerjakan.');
+                    renderDashboard();
+                    showScreen('s-dashboard');
+                    return;
+                }
+                attempts.push({ pack: currentDiagnosticPack, status: 'started', startedAt: new Date().toISOString() });
+                saveDiagnosticAttempts(attempts);
+            }
+
             QUESTIONS = questions;
+            currentQ = 0;
+            score = 0;
+            violations = 0;
+            answered = false;
+            forceSubmitted = false;
+            catScores = { verbal:[0,0], numerik:[0,0], logika:[0,0], spasial:[0,0] };
             quizActive = true; 
             quizStartTime = Date.now();
             
             // Set level-specific time duration
-            if (currentLevel === 'andi') {
+            if (currentLevel === 'numerasi') {
+                timeLeft = 0; // Elapsed time, with no deadline
+            } else if (currentLevel === 'andi') {
                 timeLeft = 30 * 60; // 30 minutes
             } else if (currentLevel === 'akmil') {
                 timeLeft = 50 * 60; // 50 minutes
@@ -965,8 +1094,12 @@
             }
             
             selectedAnswers = new Array(QUESTIONS.length).fill(null);
+            document.getElementById('viol-pill').classList.add('hidden');
+            document.getElementById('timer-text').textContent = currentLevel === 'numerasi' ? '00:00' : `${Math.floor(timeLeft / 60)}:00`;
             saveState();
-            showScreen('s-quiz'); startTimer(); attachAntiCheat(); renderQuestion();
+            showScreen('s-quiz'); startTimer();
+            if (currentLevel !== 'numerasi') attachAntiCheat();
+            renderQuestion();
         }
 
         function renderQuestion() {
@@ -980,7 +1113,9 @@
             const q = QUESTIONS[currentQ]; answered = false;
             const savedAns = selectedAnswers[currentQ];
             
-            const levelLabel = (currentLevel === 'akmil' || currentLevel === 'andi') ? 'SPECIAL' : `LEVEL ${currentLevel}`;
+            const levelLabel = currentLevel === 'numerasi'
+                ? `DIAGNOSTIK • TINGKAT ${q.level}`
+                : ((currentLevel === 'akmil' || currentLevel === 'andi') ? 'SPECIAL' : `LEVEL ${currentLevel}`);
             document.getElementById('q-label').textContent = `${levelLabel} • ITEM ${String(currentQ + 1).padStart(2, '0')} / ${QUESTIONS.length}`;
             document.getElementById('prog-fill').style.width = `${((currentQ + 1) / QUESTIONS.length * 100)}%`;
             document.getElementById('cat-chip').textContent = q.label;
@@ -1002,10 +1137,16 @@
             });
 
             document.getElementById('explain-box').classList.add('hidden');
-            document.getElementById('btn-next').classList.add('hidden');
+            const nextButton = document.getElementById('btn-next');
+            nextButton.classList.add('hidden');
+            nextButton.innerHTML = currentLevel === 'numerasi'
+                ? `${currentQ === QUESTIONS.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} <i class="ph ph-arrow-circle-right text-lg"></i>`
+                : 'Next Question <i class="ph ph-arrow-circle-right text-lg"></i>';
 
             if (savedAns !== null) restoreAnswer(savedAns);
             renderMath();
+            document.querySelector('#s-quiz > .flex-1').scrollTop = 0;
+            window.scrollTo(0, 0);
         }
 
         function restoreAnswer(idx) {
@@ -1015,6 +1156,12 @@
             const expCard = document.getElementById('explain-card');
 
             btns.forEach(b => b.disabled = true);
+            if (currentLevel === 'numerasi') {
+                if (btns[idx]) btns[idx].classList.add('selected');
+                document.getElementById('btn-next').classList.remove('hidden');
+                requestAnimationFrame(() => document.getElementById('btn-next').scrollIntoView({ block: 'nearest' }));
+                return;
+            }
             expCard.classList.remove('success', 'error');
 
             if (!btns[idx] || !btns[q.ans]) { return; }
@@ -1043,6 +1190,20 @@
             expCard.classList.remove('success', 'error');
 
             if (!catScores[q.cat]) catScores[q.cat] = [0, 0];
+
+            if (currentLevel === 'numerasi') {
+                if (idx === q.ans) {
+                    score++;
+                    catScores[q.cat][0]++;
+                }
+                catScores[q.cat][1]++;
+                btns.forEach(b => b.disabled = true);
+                btns[idx].classList.add('selected');
+                document.getElementById('btn-next').classList.remove('hidden');
+                saveState();
+                requestAnimationFrame(() => document.getElementById('btn-next').scrollIntoView({ block: 'nearest' }));
+                return;
+            }
 
             if (idx === q.ans) { 
                 btns[idx].classList.add('correct'); 
@@ -1079,8 +1240,19 @@
             quizActive = false; forceSubmitted = forced; clearInterval(timer);
             removeAntiCheat(); 
 
+            if (currentLevel === 'numerasi') {
+                const attempts = getDiagnosticAttempts();
+                const attempt = attempts.find(item => item.pack === currentDiagnosticPack);
+                if (attempt) {
+                    attempt.status = 'complete';
+                    attempt.score = score;
+                    attempt.finishedAt = new Date().toISOString();
+                    saveDiagnosticAttempts(attempts);
+                }
+            }
+
             // Update Progress
-            if (currentLevel !== 'akmil' && currentLevel !== 'andi') {
+            if (currentLevel !== 'akmil' && currentLevel !== 'andi' && currentLevel !== 'numerasi') {
                 if (score > levelScores[currentLevel - 1]) {
                     levelScores[currentLevel - 1] = score;
                 }
@@ -1097,13 +1269,14 @@
 
         function startTimer() {
             timer = setInterval(() => {
-                timeLeft--;
+                if (currentLevel === 'numerasi') timeLeft++;
+                else timeLeft--;
                 const m = Math.floor(timeLeft/60).toString().padStart(2, '0');
                 const s = (timeLeft%60).toString().padStart(2, '0');
                 const textEl = document.getElementById('timer-text');
                 if (textEl) textEl.textContent = `${m}:${s}`;
                 if (timeLeft % 10 === 0) saveState();
-                if (timeLeft <= 0) finishQuiz();
+                if (currentLevel !== 'numerasi' && timeLeft <= 0) finishQuiz();
             }, 1000);
         }
 
@@ -1132,22 +1305,63 @@
         function attachAntiCheat() { document.addEventListener('visibilitychange', handleVisibility); window.addEventListener('blur', handleBlur); }
         function removeAntiCheat() { document.removeEventListener('visibilitychange', handleVisibility); window.removeEventListener('blur', handleBlur); }
 
+        function getDiagnosticProfile() {
+            return Array.from({ length: 10 }, (_, index) => {
+                const level = index + 1;
+                const entries = QUESTIONS.map((question, questionIndex) => ({ question, questionIndex }))
+                    .filter(entry => entry.question.level === level);
+                return {
+                    level,
+                    topic: entries[0]?.question.topic || '',
+                    correct: entries.filter(({ question, questionIndex }) => selectedAnswers[questionIndex] === question.ans).length,
+                    total: entries.length
+                };
+            });
+        }
+
         function showResult() {
             showScreen('s-result');
+            const diagnostic = currentLevel === 'numerasi';
             const pct = Math.round(score/QUESTIONS.length*100);
             const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
             
-            document.getElementById('r-title').textContent = `${pesertaName} • ${currentLevel === 'akmil' ? 'SPECIAL AKMIL' : (currentLevel === 'andi' ? 'LATIHAN ANDI 1' : 'LEVEL ' + currentLevel)}`;
-            document.getElementById('r-verdict').textContent = score >= (currentLevel === 'akmil' ? 20 : (currentLevel === 'andi' ? 8 : PASSING_SCORE)) ? 'BERHASIL DILEWATI!' : 'SKOR BELUM MENCUKUPI.';
+            document.getElementById('r-title').textContent = `${pesertaName} • ${diagnostic ? `DIAGNOSTIK NUMERASI PAKET ${currentDiagnosticPack}` : (currentLevel === 'akmil' ? 'SPECIAL AKMIL' : (currentLevel === 'andi' ? 'LATIHAN ANDI 1' : 'LEVEL ' + currentLevel))}`;
+            document.getElementById('r-verdict').textContent = diagnostic
+                ? 'Peta kemampuan awal. Lihat hasil per tingkat untuk menentukan materi latihan.'
+                : (score >= (currentLevel === 'akmil' ? 20 : (currentLevel === 'andi' ? 8 : PASSING_SCORE)) ? 'BERHASIL DILEWATI!' : 'SKOR BELUM MENCUKUPI.');
 
             document.getElementById('r-score').textContent = score;
+            document.getElementById('r-score-label').textContent = diagnostic ? 'Dari 40 soal' : 'Final Score';
             document.getElementById('r-pct').textContent = pct + '%';
             document.getElementById('r-time').textContent = `${Math.floor(elapsed/60)}:${(elapsed%60).toString().padStart(2, '0')}`;
-            document.getElementById('r-violations').textContent = violations;
+            const projection = document.getElementById('r-projection');
+            projection.classList.toggle('hidden', !diagnostic);
+            if (diagnostic) {
+                const projectedScore = projectedTiuScore(score / QUESTIONS.length * 100);
+                document.getElementById('r-projection-score').textContent = `${projectedScore}/175`;
+                document.getElementById('r-attempt-count').textContent = `Paket ${currentDiagnosticPack}/5 • Percobaan ${getDiagnosticAttempts().length}/5`;
+                document.getElementById('r-projection-message').textContent = diagnosticMotivation(projectedScore);
+                const scale = document.getElementById('r-projection-scale');
+                scale.replaceChildren();
+                for (let accuracy = 10; accuracy <= 100; accuracy += 10) {
+                    const item = document.createElement('span');
+                    item.className = 'rounded-xl bg-white/10 px-3 py-2 text-center font-mono';
+                    item.textContent = `${accuracy}% → ${projectedTiuScore(accuracy)}/175`;
+                    scale.appendChild(item);
+                }
+            }
+            const profile = diagnostic ? getDiagnosticProfile() : [];
+            const firstGap = diagnostic ? profile.find(item => item.correct <= 2) : null;
+            document.getElementById('r-viol-label').textContent = diagnostic ? 'Tingkat kuat' : 'Pelanggaran';
+            document.getElementById('r-violations').textContent = diagnostic
+                ? `${profile.filter(item => item.correct === 4).length}/10`
+                : violations;
             const integrityEl = document.getElementById('r-integrity');
-            if (violations === 0) integrityEl.textContent = 'High Confidence';
+            if (diagnostic) integrityEl.textContent = firstGap ? `Fokus: tingkat ${firstGap.level}` : 'Siap latihan waktu';
+            else if (violations === 0) integrityEl.textContent = 'High Confidence';
             else if (violations < 3) integrityEl.textContent = 'Warning Flag';
             else integrityEl.textContent = 'Integrity Breach';
+            document.getElementById('r-viol-alert').classList.add('hidden');
             if (forceSubmitted || violations > 0) {
                 document.getElementById('r-viol-alert').classList.remove('hidden');
                 document.getElementById('r-viol-text').textContent = forceSubmitted ? `SESI DIHENTIKAN PAKSA.` : `${violations} Pelanggaran Tercatat.`;
@@ -1157,23 +1371,59 @@
             const catGrid = document.querySelector('#s-result .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-4');
             if (catGrid) {
                 catGrid.innerHTML = '';
-                Object.keys(catScores).forEach(cat => {
-                    const [got, total] = catScores[cat];
-                    if (total === 0) return;
-                    const div = document.createElement('div');
-                    div.className = 'bento-card !p-5 flex items-end justify-between';
-                    div.innerHTML = `
-                        <span class="text-[9px] font-bold text-brand-100 uppercase font-display">${cat}</span>
-                        <span class="text-2xl font-mono font-bold text-white">${got}/${total}</span>
-                    `;
-                    catGrid.appendChild(div);
-                });
+                if (diagnostic) {
+                    getDiagnosticProfile().forEach(({ level, topic, correct, total }) => {
+                        const div = document.createElement('div');
+                        div.className = 'bento-card !p-5 flex flex-col gap-2';
+                        const label = document.createElement('span');
+                        label.className = 'text-[9px] font-bold text-brand-100 uppercase font-display';
+                        label.textContent = `Tingkat ${level} • ${topic}`;
+                        const value = document.createElement('span');
+                        value.className = 'text-2xl font-mono font-bold text-white';
+                        value.textContent = `${correct}/${total}`;
+                        div.append(label, value);
+                        catGrid.appendChild(div);
+                    });
+                } else {
+                    Object.keys(catScores).forEach(cat => {
+                        const [got, total] = catScores[cat];
+                        if (total === 0) return;
+                        const div = document.createElement('div');
+                        div.className = 'bento-card !p-5 flex items-end justify-between';
+                        div.innerHTML = `
+                            <span class="text-[9px] font-bold text-brand-100 uppercase font-display">${cat}</span>
+                            <span class="text-2xl font-mono font-bold text-white">${got}/${total}</span>
+                        `;
+                        catGrid.appendChild(div);
+                    });
+                }
+            }
+            document.getElementById('r-category-title').textContent = diagnostic ? 'Peta kemampuan per tingkat' : 'Kategori';
+            const diagnosticNote = document.getElementById('r-diagnostic-note');
+            diagnosticNote.classList.toggle('hidden', !diagnostic);
+            if (diagnostic) {
+                diagnosticNote.textContent = firstGap
+                    ? `Mulai pendalaman dari Tingkat ${firstGap.level}: ${firstGap.topic}. Berikan 2–3 soal baru pada topik ini untuk memastikan penyebab kesalahan. Skor 3/4 berarti cukup siap lanjut sambil meninjau soal yang salah; 4/4 menunjukkan kuat pada sampel ini.`
+                    : 'Semua tingkat mencapai sedikitnya 3/4. Lanjutkan dengan set soal TIU numerik baru yang dibatasi waktu dan periksa lagi setiap kesalahan.';
             }
 
             const detail = document.getElementById('r-detail');
             detail.innerHTML = '<h3 class="text-xl font-display font-semibold uppercase mb-4 mt-6">Log Jawaban</h3>';
             QUESTIONS.forEach((q, i) => {
                 const sel = selectedAnswers[i];
+                if (diagnostic) {
+                    const row = document.createElement('details');
+                    row.className = 'p-4 rounded-2xl bg-white border border-zinc-200 mb-2';
+                    const summary = document.createElement('summary');
+                    summary.className = 'text-sm text-zinc-900 font-medium';
+                    summary.textContent = `${String(i + 1).padStart(2, '0')} • Tingkat ${q.level} • ${sel === q.ans ? 'Benar' : 'Perlu ditinjau'} — ${q.soal}`;
+                    const answer = document.createElement('p');
+                    answer.className = 'text-xs text-zinc-600 mt-3 leading-relaxed';
+                    answer.textContent = `Jawaban siswa: ${sel === null ? 'Tidak dijawab' : q.opts[sel].substring(3)}. Kunci: ${q.opts[q.ans].substring(3)}. ${q.explain}`;
+                    row.append(summary, answer);
+                    detail.appendChild(row);
+                    return;
+                }
                 const row = document.createElement('div');
                 row.className = 'flex items-center gap-3 p-4 rounded-2xl bg-white border border-zinc-200 mb-2';
                 row.innerHTML = `<span class="font-mono text-zinc-400 text-[9px] font-medium">${String(i+1).padStart(2, '0')}</span><p class="flex-1 text-[10px] text-zinc-900 font-medium truncate">${q.soal}</p><span class="text-[9px] font-semibold uppercase ${sel === q.ans ? 'text-emerald-500' : 'text-brand-600'}">${sel === q.ans ? 'OK' : 'ERR'}</span>`;
@@ -1193,6 +1443,10 @@
             status.classList.remove('hidden');
             const pct = Math.round(score/QUESTIONS.length*100);
             const elapsed = document.getElementById('r-time').textContent;
+            const diagnostic = currentLevel === 'numerasi';
+            const profileText = diagnostic
+                ? `\nPaket        : ${currentDiagnosticPack}/5\nPercobaan    : ${getDiagnosticAttempts().length}/5\nProyeksi TIU : ${projectedTiuScore(score / QUESTIONS.length * 100)}/175 (simulasi kasar, bukan nilai resmi)\nSkor per tingkat:\n` + getDiagnosticProfile().map(item => `Tingkat ${item.level} (${item.topic}): ${item.correct}/${item.total}`).join('\n')
+                : '';
 
             const templateParams = {
                 to_email: RECIPIENT_EMAIL.trim(),
@@ -1207,7 +1461,7 @@ Nama Peserta  : ${pesertaName}
 Skor Akhir    : ${score}/${QUESTIONS.length} (${pct}%)
 Waktu Ujian   : ${elapsed}
 Pelanggaran   : ${violations}
-Status        : ${score >= (currentLevel === 'akmil' ? 20 : (currentLevel === 'andi' ? 8 : PASSING_SCORE)) ? 'LULUS' : 'GAGAL'}
+Status        : ${diagnostic ? 'DIAGNOSTIK' : (score >= (currentLevel === 'akmil' ? 20 : (currentLevel === 'andi' ? 8 : PASSING_SCORE)) ? 'LULUS' : 'GAGAL')}${profileText}
                 `.trim()
             };
 
