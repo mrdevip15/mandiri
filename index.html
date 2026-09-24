@@ -93,7 +93,7 @@
         }
 
         .screen {
-            min-height: 100dvh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             padding: 1.25rem;
@@ -217,27 +217,42 @@
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 1rem;
-            border-radius: 1rem;
-            border: 2px solid black;
+            gap: 0.875rem;
+            min-height: 4.25rem;
+            padding: 0.875rem 1rem;
+            border-radius: 0.875rem;
+            border: 1px solid var(--zinc-200);
             background-color: white;
             text-align: left;
-            transition: all 0.2s ease;
+            color: var(--zinc-900);
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
             cursor: pointer;
         }
 
-        .opt-card:hover {
-            background-color: var(--zinc-50);
+        .opt-card:hover:not(:disabled) {
+            background-color: var(--brand-50);
+            border-color: var(--brand-200);
         }
 
         .opt-card:active {
             transform: scale(0.98);
         }
 
+        .opt-card:focus-visible {
+            outline: 3px solid var(--brand-500);
+            outline-offset: 3px;
+        }
+
         .opt-card.selected {
-            background-color: black;
+            background-color: var(--brand-700);
+            border-color: var(--brand-700);
             color: white;
+        }
+
+        .opt-card.selected .option-letter {
+            background-color: white;
+            color: var(--brand-700);
+            border-color: white;
         }
 
         .opt-card.correct {
@@ -251,6 +266,14 @@
             background-color: var(--brand-50);
             color: var(--brand-900);
         }
+
+        #explain-card:not(.success):not(.error) {
+            background-color: var(--zinc-100);
+            border-color: var(--zinc-200);
+            box-shadow: none;
+        }
+        #explain-card:not(.success):not(.error) span { color: var(--brand-700); }
+        #explain-card:not(.success):not(.error) p { color: var(--zinc-800); }
         
         .badge-brand {
             padding: 0.25rem 0.625rem;
@@ -415,7 +438,7 @@
     <main id="s-quiz" class="screen hidden !p-0">
         <nav class="glass-nav">
             <div class="flex flex-col flex-1">
-                <span id="q-label" class="text-[9px] font-display font-medium text-zinc-400 uppercase tracking-widest leading-none mb-1">ITEM 01 / 16</span>
+                <span id="q-label" class="text-[10px] sm:text-xs font-display font-semibold text-zinc-700 uppercase tracking-wide leading-none mb-2">ITEM 01 / 16</span>
                 <div class="w-full max-w-[120px] h-1 bg-zinc-100 rounded-full overflow-hidden">
                     <div id="prog-fill" class="h-full bg-brand-600 transition-all duration-500" style="width: 0%"></div>
                 </div>
@@ -433,10 +456,10 @@
             </div>
         </nav>
 
-        <div class="flex-1 p-5 overflow-y-auto">
-            <div class="w-full max-w-2xl space-y-6 md:space-y-10 animate-reveal mx-auto">
-                <div class="space-y-3">
-                    <span id="cat-chip" class="inline-block px-2.5 py-0.5 rounded-lg bg-brand-50 border border-brand-100 text-brand-700 text-[9px] font-semibold uppercase tracking-widest font-display">
+        <div class="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
+            <div class="w-full max-w-3xl space-y-6 md:space-y-8 animate-reveal mx-auto">
+                <div class="space-y-3 md:space-y-4">
+                    <span id="cat-chip" class="inline-flex items-center px-2.5 py-1 rounded-md bg-brand-50 border border-brand-100 text-brand-700 text-[10px] font-semibold uppercase tracking-wide font-display">
                         VERBAL
                     </span>
                     <h3 id="q-text" class="question-title">
@@ -444,7 +467,7 @@
                     </h3>
                 </div>
 
-                <div id="options-list" class="grid gap-3">
+                <div id="options-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                     <!-- Dynamic Options -->
                 </div>
 
@@ -455,10 +478,10 @@
                     </div>
                 </div>
 
-                <div class="flex justify-end pt-4 pb-12">
-                    <button id="btn-next" onclick="nextQuestion()" class="btn-brand w-full md:w-auto px-10">
-                        Next Question
-                        <i class="ph ph-arrow-circle-right text-lg"></i>
+                <div class="flex justify-end pt-1 pb-8">
+                    <button id="btn-next" onclick="nextQuestion()" class="btn-brand w-full sm:w-auto px-7 py-3">
+                        Soal berikutnya
+                        <i class="ph ph-arrow-right text-lg"></i>
                     </button>
                 </div>
             </div>
@@ -1127,10 +1150,10 @@
                 const btn = document.createElement('button');
                 btn.className = 'opt-card group';
                 btn.innerHTML = `
-                    <div class="w-8 h-8 shrink-0 rounded-lg bg-black flex items-center justify-center font-display font-medium text-white border-2 border-black text-xs">
+                    <div class="option-letter w-8 h-8 shrink-0 rounded-lg bg-zinc-900 flex items-center justify-center font-display font-semibold text-white border border-zinc-900 text-xs">
                         ${['A','B','C','D','E'][i]}
                     </div>
-                    <span class="font-display font-medium text-zinc-950 text-sm md:text-base flex-1">${opt.substring(3) || opt}</span>
+                    <span class="option-copy font-sans font-medium text-sm md:text-base leading-snug flex-1">${opt.substring(3) || opt}</span>
                 `;
                 btn.onclick = () => selectAnswer(i);
                 list.appendChild(btn);
@@ -1140,8 +1163,8 @@
             const nextButton = document.getElementById('btn-next');
             nextButton.classList.add('hidden');
             nextButton.innerHTML = currentLevel === 'numerasi'
-                ? `${currentQ === QUESTIONS.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} <i class="ph ph-arrow-circle-right text-lg"></i>`
-                : 'Next Question <i class="ph ph-arrow-circle-right text-lg"></i>';
+                ? `${currentQ === QUESTIONS.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} <i class="ph ph-arrow-right text-lg"></i>`
+                : `Soal berikutnya <i class="ph ph-arrow-right text-lg"></i>`;
 
             if (savedAns !== null) restoreAnswer(savedAns);
             renderMath();
