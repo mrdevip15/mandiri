@@ -517,7 +517,7 @@
                         <p id="r-pct" class="text-xl md:text-3xl font-mono font-semibold text-white">0%</p>
                     </div>
                     <div class="text-center md:text-left">
-                        <span class="text-[8px] font-medium text-brand-100 uppercase tracking-widest font-display">Waktu</span>
+                        <span class="text-[8px] font-medium text-brand-100 uppercase tracking-widest font-display">Waktu ujian</span>
                         <p id="r-time" class="text-xl md:text-3xl font-mono font-semibold text-white">00:00</p>
                     </div>
                     <div id="r-viol-metric" class="text-center md:text-left">
@@ -555,6 +555,17 @@
                     <div id="r-projection-scale" class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3"></div>
                 </details>
             </div>
+
+            <section class="space-y-4" aria-labelledby="r-timing-title">
+                <div class="flex items-center gap-4">
+                    <h3 id="r-timing-title" class="text-lg font-display font-semibold text-zinc-950 uppercase tracking-tight">Analisis waktu aktif</h3>
+                    <div class="flex-1 h-px bg-zinc-200"></div>
+                </div>
+                <p class="text-sm text-zinc-600 leading-relaxed">Waktu menjawab dihitung sampai pilihan dipilih. Waktu total dihitung sampai pindah soal. Saat tab tidak aktif, penghitungan dijeda.</p>
+                <p id="r-review-priority" class="text-sm font-semibold text-zinc-950"></p>
+                <p id="r-slowest-wrong" class="text-sm font-medium text-zinc-900"></p>
+                <div id="r-timing-groups" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </section>
 
             <div class="space-y-6">
                 <div class="flex items-center gap-4">
@@ -766,6 +777,8 @@
         let currentDiagnosticPack = null;
         let timeLeft = 25 * 60, timer = null, quizStartTime = null;
         let selectedAnswers = [];
+        let questionTimings = [];
+        let activeQuestionIndex = null, activeQuestionSince = null;
         let catScores = { verbal:[0,0], numerik:[0,0], logika:[0,0], spasial:[0,0] };
         let forceSubmitted = false;
         let pesertaName = '', pesertaEmail = '';
@@ -819,13 +832,62 @@
             return 'Bagus sekali! Pertahankan ketelitian, lalu uji lagi dengan latihan TIU lengkap dan batas waktu.';
         }
 
+        function normalizeQuestionTimings(raw, count) {
+            return Array.from({ length: count }, (_, index) => {
+                const value = Array.isArray(raw) ? raw[index] : null;
+                if (!value || typeof value !== 'object') return null;
+                if (value.unavailable) return { answerMs: null, totalMs: null, unavailable: true };
+                if (!Number.isFinite(value.totalMs) || value.totalMs < 0) return null;
+                return {
+                    answerMs: Number.isFinite(value.answerMs) && value.answerMs >= 0 ? value.answerMs : null,
+                    totalMs: value.totalMs
+                };
+            });
+        }
+
+        function checkpointQuestionTiming() {
+            if (activeQuestionIndex === null || activeQuestionSince === null) return;
+            const now = performance.now();
+            const metric = questionTimings[activeQuestionIndex];
+            if (metric && !metric.unavailable) metric.totalMs += Math.max(0, Math.round(now - activeQuestionSince));
+            activeQuestionSince = now;
+        }
+
+        function pauseQuestionTiming() {
+            checkpointQuestionTiming();
+            activeQuestionIndex = null;
+            activeQuestionSince = null;
+        }
+
+        function beginQuestionTiming() {
+            if (!quizActive || currentQ < 0 || currentQ >= QUESTIONS.length) return;
+            if (!questionTimings[currentQ]) questionTimings[currentQ] = { answerMs: null, totalMs: 0 };
+            if (questionTimings[currentQ].unavailable || document.hidden || !document.hasFocus()) return;
+            if (activeQuestionIndex === currentQ && activeQuestionSince !== null) return;
+            pauseQuestionTiming();
+            activeQuestionIndex = currentQ;
+            activeQuestionSince = performance.now();
+        }
+
+        function formatQuestionTime(milliseconds) {
+            if (!Number.isFinite(milliseconds) || milliseconds < 0) return '—';
+            const seconds = milliseconds > 0 ? Math.max(1, Math.round(milliseconds / 1000)) : 0;
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const remainder = String(seconds % 60).padStart(2, '0');
+            return hours > 0
+                ? `${hours}:${String(minutes).padStart(2, '0')}:${remainder}`
+                : `${String(minutes).padStart(2, '0')}:${remainder}`;
+        }
+
         function saveState() {
+            if (quizActive) checkpointQuestionTiming();
             const state = {
                 // User & Progress
                 pesertaName, pesertaEmail, unlockedLevel, levelScores,
                 // Active Quiz Session (if any)
                 quizActive, currentLevel, currentDiagnosticPack, currentQ, score, violations, answered,
-                timeLeft, quizStartTime, selectedAnswers, catScores, lastViolationTime,
+                timeLeft, quizStartTime, selectedAnswers, questionTimings, catScores, lastViolationTime,
                 consecutiveWrongs
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -871,6 +933,10 @@
                 timeLeft = state.timeLeft;
                 quizStartTime = state.quizStartTime;
                 selectedAnswers = state.selectedAnswers || [];
+                questionTimings = normalizeQuestionTimings(state.questionTimings, QUESTIONS.length);
+                if (!Array.isArray(state.questionTimings) && currentQ >= 0 && currentQ < QUESTIONS.length) {
+                    questionTimings[currentQ] = { answerMs: null, totalMs: null, unavailable: true };
+                }
                 catScores = state.catScores;
                 lastViolationTime = state.lastViolationTime || 0;
 
@@ -892,10 +958,12 @@
         }
 
         function clearActiveSession() {
+            pauseQuestionTiming();
             quizActive = false;
             currentQ = 0; score = 0; violations = 0; answered = false;
             timeLeft = 25 * 60; timer = null; quizStartTime = null;
             selectedAnswers = [];
+            questionTimings = [];
             catScores = { verbal:[0,0], numerik:[0,0], logika:[0,0], spasial:[0,0] };
             consecutiveWrongs = 0;
             currentDiagnosticPack = null;
@@ -1096,6 +1164,7 @@
             }
 
             QUESTIONS = questions;
+            pauseQuestionTiming();
             currentQ = 0;
             score = 0;
             violations = 0;
@@ -1117,6 +1186,7 @@
             }
             
             selectedAnswers = new Array(QUESTIONS.length).fill(null);
+            questionTimings = new Array(QUESTIONS.length).fill(null);
             document.getElementById('viol-pill').classList.add('hidden');
             document.getElementById('timer-text').textContent = currentLevel === 'numerasi' ? '00:00' : `${Math.floor(timeLeft / 60)}:00`;
             saveState();
@@ -1170,6 +1240,7 @@
             renderMath();
             document.querySelector('#s-quiz > .flex-1').scrollTop = 0;
             window.scrollTo(0, 0);
+            beginQuestionTiming();
         }
 
         function restoreAnswer(idx) {
@@ -1204,7 +1275,11 @@
         }
 
         function selectAnswer(idx) {
-            if (answered) return; answered = true;
+            if (answered) return;
+            checkpointQuestionTiming();
+            const timing = questionTimings[currentQ];
+            if (timing && !timing.unavailable && timing.answerMs === null) timing.answerMs = timing.totalMs;
+            answered = true;
             const q = QUESTIONS[currentQ]; selectedAnswers[currentQ] = idx;
             const btns = document.querySelectorAll('.opt-card');
             const expCard = document.getElementById('explain-card');
@@ -1253,6 +1328,7 @@
         }
 
         function nextQuestion() {
+            pauseQuestionTiming();
             currentQ++;
             saveState();
             if (currentQ >= QUESTIONS.length) finishQuiz();
@@ -1260,6 +1336,8 @@
         }
 
         function finishQuiz(forced = false) {
+            if (!quizActive) return;
+            pauseQuestionTiming();
             quizActive = false; forceSubmitted = forced; clearInterval(timer);
             removeAntiCheat(); 
 
@@ -1328,6 +1406,19 @@
         function attachAntiCheat() { document.addEventListener('visibilitychange', handleVisibility); window.addEventListener('blur', handleBlur); }
         function removeAntiCheat() { document.removeEventListener('visibilitychange', handleVisibility); window.removeEventListener('blur', handleBlur); }
 
+        function pauseAndSaveQuestionTiming() {
+            if (!quizActive) return;
+            pauseQuestionTiming();
+            saveState();
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) pauseAndSaveQuestionTiming();
+            else beginQuestionTiming();
+        });
+        window.addEventListener('blur', pauseAndSaveQuestionTiming);
+        window.addEventListener('focus', beginQuestionTiming);
+        window.addEventListener('pagehide', pauseAndSaveQuestionTiming);
+
         function getDiagnosticProfile() {
             return Array.from({ length: 10 }, (_, index) => {
                 const level = index + 1;
@@ -1342,11 +1433,54 @@
             });
         }
 
+        function getQuestionTimingAnalysis() {
+            const groups = new Map();
+            const rows = QUESTIONS.map((question, index) => {
+                const selected = selectedAnswers[index];
+                const metric = questionTimings[index];
+                const answerMs = metric && !metric.unavailable ? metric.answerMs : null;
+                const totalMs = metric && !metric.unavailable ? metric.totalMs : null;
+                const status = selected === null || selected === undefined
+                    ? 'Belum dijawab'
+                    : (selected === question.ans ? 'Benar' : 'Salah');
+                const groupLabel = question.level
+                    ? `Tingkat ${question.level} • ${question.topic}`
+                    : (question.topic ? `${question.cat} • ${question.topic}` : question.cat);
+                const row = { index, question, status, groupLabel, answerMs, totalMs };
+
+                if (!groups.has(groupLabel)) {
+                    groups.set(groupLabel, { label: groupLabel, correct: 0, total: 0, measuredAnswers: [] });
+                }
+                const group = groups.get(groupLabel);
+                group.total++;
+                if (status === 'Benar') group.correct++;
+                if (Number.isFinite(answerMs)) group.measuredAnswers.push(answerMs);
+                return row;
+            });
+            const summaries = [...groups.values()].map(group => ({
+                label: group.label,
+                correct: group.correct,
+                total: group.total,
+                measuredCount: group.measuredAnswers.length,
+                averageMs: group.measuredAnswers.length
+                    ? group.measuredAnswers.reduce((sum, value) => sum + value, 0) / group.measuredAnswers.length
+                    : null
+            })).sort((a, b) =>
+                a.correct / a.total - b.correct / b.total ||
+                (b.averageMs ?? -1) - (a.averageMs ?? -1)
+            );
+            const slowestWrong = rows
+                .filter(row => row.status === 'Salah' && Number.isFinite(row.answerMs))
+                .sort((a, b) => b.answerMs - a.answerMs)[0] || null;
+            return { rows, summaries, slowestWrong };
+        }
+
         function showResult() {
             showScreen('s-result');
             const diagnostic = currentLevel === 'numerasi';
             const pct = Math.round(score/QUESTIONS.length*100);
             const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+            const timingAnalysis = getQuestionTimingAnalysis();
             
             document.getElementById('r-title').textContent = `${pesertaName} • ${diagnostic ? `DIAGNOSTIK NUMERASI PAKET ${currentDiagnosticPack}` : (currentLevel === 'akmil' ? 'SPECIAL AKMIL' : (currentLevel === 'andi' ? 'LATIHAN ANDI 1' : 'LEVEL ' + currentLevel))}`;
             document.getElementById('r-verdict').textContent = diagnostic
@@ -1430,26 +1564,46 @@
                     : 'Semua tingkat mencapai sedikitnya 3/4. Lanjutkan dengan set soal TIU numerik baru yang dibatasi waktu dan periksa lagi setiap kesalahan.';
             }
 
+            const reviewPriority = timingAnalysis.summaries[0];
+            document.getElementById('r-review-priority').textContent = reviewPriority && reviewPriority.correct < reviewPriority.total
+                ? `Prioritas tinjau: ${reviewPriority.label} • Benar ${reviewPriority.correct}/${reviewPriority.total} • Rata-rata menjawab ${formatQuestionTime(reviewPriority.averageMs)}.`
+                : 'Semua kategori dijawab benar. Gunakan rata-rata waktu untuk memantau kelancaran.';
+            document.getElementById('r-slowest-wrong').textContent = timingAnalysis.slowestWrong
+                ? `Soal salah paling lama: ${String(timingAnalysis.slowestWrong.index + 1).padStart(2, '0')} • ${timingAnalysis.slowestWrong.groupLabel} • ${formatQuestionTime(timingAnalysis.slowestWrong.answerMs)} untuk menjawab.`
+                : 'Belum ada soal salah dengan waktu menjawab yang tercatat.';
+            const timingGroups = document.getElementById('r-timing-groups');
+            timingGroups.replaceChildren();
+            timingAnalysis.summaries.forEach(group => {
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl border border-zinc-200 bg-white p-4 space-y-1';
+                const label = document.createElement('p');
+                label.className = 'text-sm font-semibold text-zinc-950';
+                label.textContent = group.label;
+                const stats = document.createElement('p');
+                stats.className = 'text-xs text-zinc-600';
+                stats.textContent = `Benar ${group.correct}/${group.total} • Rata-rata menjawab ${formatQuestionTime(group.averageMs)} (${group.measuredCount} tercatat)`;
+                card.append(label, stats);
+                timingGroups.appendChild(card);
+            });
+
             const detail = document.getElementById('r-detail');
             detail.innerHTML = '<h3 class="text-xl font-display font-semibold uppercase mb-4 mt-6">Log Jawaban</h3>';
-            QUESTIONS.forEach((q, i) => {
-                const sel = selectedAnswers[i];
-                if (diagnostic) {
-                    const row = document.createElement('details');
-                    row.className = 'p-4 rounded-2xl bg-white border border-zinc-200 mb-2';
-                    const summary = document.createElement('summary');
-                    summary.className = 'text-sm text-zinc-900 font-medium';
-                    summary.textContent = `${String(i + 1).padStart(2, '0')} • Tingkat ${q.level} • ${sel === q.ans ? 'Benar' : 'Perlu ditinjau'} — ${q.soal}`;
-                    const answer = document.createElement('p');
-                    answer.className = 'text-xs text-zinc-600 mt-3 leading-relaxed';
-                    answer.textContent = `Jawaban siswa: ${sel === null ? 'Tidak dijawab' : q.opts[sel].substring(3)}. Kunci: ${q.opts[q.ans].substring(3)}. ${q.explain}`;
-                    row.append(summary, answer);
-                    detail.appendChild(row);
-                    return;
-                }
-                const row = document.createElement('div');
-                row.className = 'flex items-center gap-3 p-4 rounded-2xl bg-white border border-zinc-200 mb-2';
-                row.innerHTML = `<span class="font-mono text-zinc-400 text-[9px] font-medium">${String(i+1).padStart(2, '0')}</span><p class="flex-1 text-[10px] text-zinc-900 font-medium truncate">${q.soal}</p><span class="text-[9px] font-semibold uppercase ${sel === q.ans ? 'text-emerald-500' : 'text-brand-600'}">${sel === q.ans ? 'OK' : 'ERR'}</span>`;
+            timingAnalysis.rows.forEach(({ index, question, status, answerMs, totalMs }) => {
+                const selected = selectedAnswers[index];
+                const row = document.createElement('details');
+                row.className = 'p-4 rounded-2xl bg-white border border-zinc-200 mb-2';
+                const summary = document.createElement('summary');
+                summary.className = 'text-sm text-zinc-900 font-medium cursor-pointer leading-relaxed';
+                const title = document.createElement('span');
+                title.textContent = `${String(index + 1).padStart(2, '0')} • ${status} — ${question.soal}`;
+                const durations = document.createElement('span');
+                durations.className = 'block text-xs font-normal text-zinc-600 mt-1';
+                durations.textContent = `Menjawab ${formatQuestionTime(answerMs)} • Total ${formatQuestionTime(totalMs)}`;
+                summary.append(title, durations);
+                const answer = document.createElement('p');
+                answer.className = 'text-xs text-zinc-600 mt-3 leading-relaxed';
+                answer.textContent = `Jawaban siswa: ${selected === null || selected === undefined ? 'Tidak dijawab' : question.opts[selected].substring(3)}. Kunci: ${question.opts[question.ans].substring(3)}. ${question.explain}`;
+                row.append(summary, answer);
                 detail.appendChild(row);
             });
             renderMath();
@@ -1467,9 +1621,22 @@
             const pct = Math.round(score/QUESTIONS.length*100);
             const elapsed = document.getElementById('r-time').textContent;
             const diagnostic = currentLevel === 'numerasi';
+            const timingAnalysis = getQuestionTimingAnalysis();
             const profileText = diagnostic
                 ? `\nPaket        : ${currentDiagnosticPack}/5\nPercobaan    : ${getDiagnosticAttempts().length}/5\nProyeksi TIU : ${projectedTiuScore(score / QUESTIONS.length * 100)}/175 (simulasi kasar, bukan nilai resmi)\nSkor per tingkat:\n` + getDiagnosticProfile().map(item => `Tingkat ${item.level} (${item.topic}): ${item.correct}/${item.total}`).join('\n')
                 : '';
+            const timingText = `\n\nANALISIS WAKTU AKTIF
+Waktu saat tab tidak aktif tidak dihitung.
+Prioritas tinjau: ${timingAnalysis.summaries[0] && timingAnalysis.summaries[0].correct < timingAnalysis.summaries[0].total
+    ? `${timingAnalysis.summaries[0].label}, benar ${timingAnalysis.summaries[0].correct}/${timingAnalysis.summaries[0].total}, rata-rata menjawab ${formatQuestionTime(timingAnalysis.summaries[0].averageMs)}`
+    : 'Semua kategori dijawab benar'}
+Soal salah paling lama: ${timingAnalysis.slowestWrong
+    ? `#${timingAnalysis.slowestWrong.index + 1} (${timingAnalysis.slowestWrong.groupLabel}), ${formatQuestionTime(timingAnalysis.slowestWrong.answerMs)}`
+    : 'Tidak ada dengan waktu tercatat'}
+Ringkasan per tingkat/kategori:
+${timingAnalysis.summaries.map(group => `${group.label}: benar ${group.correct}/${group.total}, rata-rata menjawab ${formatQuestionTime(group.averageMs)} (${group.measuredCount} waktu tercatat)`).join('\n')}
+Rincian per soal:
+${timingAnalysis.rows.map(row => `#${String(row.index + 1).padStart(2, '0')} | ${row.groupLabel} | ${row.status} | menjawab ${formatQuestionTime(row.answerMs)} | total ${formatQuestionTime(row.totalMs)} | ${row.question.soal.replace(/\s+/g, ' ').trim()}`).join('\n')}`;
 
             const templateParams = {
                 to_email: RECIPIENT_EMAIL.trim(),
@@ -1484,7 +1651,7 @@ Nama Peserta  : ${pesertaName}
 Skor Akhir    : ${score}/${QUESTIONS.length} (${pct}%)
 Waktu Ujian   : ${elapsed}
 Pelanggaran   : ${violations}
-Status        : ${diagnostic ? 'DIAGNOSTIK' : (score >= (currentLevel === 'akmil' ? 20 : (currentLevel === 'andi' ? 8 : PASSING_SCORE)) ? 'LULUS' : 'GAGAL')}${profileText}
+Status        : ${diagnostic ? 'DIAGNOSTIK' : (score >= (currentLevel === 'akmil' ? 20 : (currentLevel === 'andi' ? 8 : PASSING_SCORE)) ? 'LULUS' : 'GAGAL')}${profileText}${timingText}
                 `.trim()
             };
 
